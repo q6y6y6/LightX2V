@@ -15,6 +15,7 @@ bash scripts/seedvc/server/run_server.sh svc
 In another terminal with the same environment:
 
 ```bash
+export DATA_DIR="/path/to/lightx2v_examples/a2a/seedvc"
 python scripts/seedvc/server/post_a2a.py --sample-path "$DATA_DIR/svc.json" --output seedvc.wav
 ```
 
