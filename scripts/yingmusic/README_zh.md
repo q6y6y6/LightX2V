@@ -15,6 +15,7 @@ bash scripts/yingmusic/server/start_server.sh
 在另一个终端激活相同环境，并使用相同的数据目录。
 
 ```bash
+export DATA_DIR="/path/to/lightx2v_examples/a2a/yingmusic"
 python scripts/yingmusic/server/post_a2a.py --data-dir "$DATA_DIR" --function-id 1 --output yingmusic.wav
 ```
 
