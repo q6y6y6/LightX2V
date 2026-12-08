@@ -18,7 +18,10 @@ class AudioRunner(DefaultRunner):
             raise ValueError(f"Audio inference requires CUDA or MPS, got {AI_DEVICE}")
 
     def synchronize(self):
-        torch.get_device_module(self.init_device).synchronize()
+        if self.init_device.type == "mps":
+            torch.mps.synchronize()
+        else:
+            torch.cuda.synchronize(self.init_device)
 
     def reset_memory_peak(self):
         if self.init_device.type == "cuda":
